@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <title>Grade 5 Araling Panlipunan Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9ff;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #004085;
+    }
+    .quiz-box {
+      background: #fff;
+      padding: 20px;
+      margin: 0 auto;
+      max-width: 700px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    .question h3 {
+      margin-bottom: 8px;
+      color: #333;
+    }
+    .choices label {
+      display: block;
+      padding: 5px;
+      cursor: pointer;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .feedback {
+      margin-top: 5px;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .wrong {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Grade 5 Araling Panlipunan Quiz</h1>
+  <div class="quiz-box">
+    <form id="quizForm">
+
+      <div class="question" id="q1Box">
+        <h3>1. Bakit mahalaga ang lokasyon sa paghubog ng kasaysayan?</h3>
+        <div class="choices">
+          <label><input type="radio" name="q1" value="A"> A. Dahil ito ang nagdidikta ng klima at kabuhayan ng mga tao</label>
+          <label><input type="radio" name="q1" value="B"> B. Dahil ito ang nagtatakda ng mga batas ng bansa</label>
+          <label><input type="radio" name="q1" value="C"> C. Dahil ito ang tumutukoy sa kulay ng balat ng tao</label>
+          <label><input type="radio" name="q1" value="D"> D. Dahil ito ang pinagmulan ng lahat ng wika</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q2Box">
+        <h3>2. Sino ang namumuno sa isang barangay noong sinaunang panahon?</h3>
+        <div class="choices">
+          <label><input type="radio" name="q2" value="A"> A. Datu</label>
+          <label><input type="radio" name="q2" value="B"> B. Sultán</label>
+          <label><input type="radio" name="q2" value="C"> C. Rajah</label>
+          <label><input type="radio" name="q2" value="D"> D. Punong Barangay</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q3Box">
+        <h3>3. Ano ang tawag sa mga kagamitan, kasangkapan, at gusali na likha ng tao sa lipunan?</h3>
+        <div class="choices">
+          <label><input type="radio" name="q3" value="A"> A. Kalinangang di materyal</label>
+          <label><input type="radio" name="q3" value="B"> B. Kalinangang materyal</label>
+          <label><input type="radio" name="q3" value="C"> C. Paniniwala</label>
+          <label><input type="radio" name="q3" value="D"> D. Kultura</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q4Box">
+        <h3>4. Alin sa mga sumusunod ang halimbawa ng kalinangang di materyal?</h3>
+        <div class="choices">
+          <label><input type="radio" name="q4" value="A"> A. Bahay kubo</label>
+          <label><input type="radio" name="q4" value="B"> B. Baro at saya</label>
+          <label><input type="radio" name="q4" value="C"> C. Paniniwala sa anito</label>
+          <label><input type="radio" name="q4" value="D"> D. Palayok</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q5Box">
+        <h3>5. Ang Pilipinas ay isang kapuluan. Ano ang naging pangunahing hanapbuhay ng mga sinaunang Pilipino?</h3>
+        <div class="choices">
+          <label><input type="radio" name="q5" value="A"> A. Pagnenegosyo sa mga mall</label>
+          <label><input type="radio" name="q5" value="B"> B. Pagsasaka at pangingisda</label>
+          <label><input type="radio" name="q5" value="C"> C. Pagtatrabaho sa opisina</label>
+          <label><input type="radio" name="q5" value="D"> D. Pagsusulat ng kasaysayan</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <button type="button" onclick="checkAnswers()">Isumite</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      const answers = {
+        q1: "A",
+        q2: "A",
+        q3: "B",
+        q4: "C",
+        q5: "B"
+      };
+
+      let score = 0;
+      let total = Object.keys(answers).length;
+
+      for (let q in answers) {
+        let box = document.getElementById(q + "Box");
+        let feedback = box.querySelector(".feedback");
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+
+        if (selected) {
+          if (selected.value === answers[q]) {
+            score++;
+            feedback.innerHTML = `<span class="correct">✔️ Tama! (${answers[q]})</span>`;
+          } else {
+            feedback.innerHTML = `<span class="wrong">❌ Mali. Tamang sagot: ${answers[q]}</span>`;
+          }
+        } else {
+          feedback.innerHTML = `<span class="wrong">⚠️ Walang sagot. Tamang sagot: ${answers[q]}</span>`;
+        }
+      }
+
+      document.getElementById("result").innerHTML = 
+        `📊 Score: ${score} / ${total}`;
+    }
+  </script>
+
+</body>
+</html>
